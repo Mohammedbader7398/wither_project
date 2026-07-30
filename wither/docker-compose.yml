@@ -1,0 +1,25 @@
+services:
+  kafka:
+    image: apache/kafka-native:3.8.0
+    container_name: kafka
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:8080,CONTROLLER://0.0.0.0:8080
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:8080
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:8080
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  timescaledb:
+    image: postgres:15-alpine
+    container_name: timescaledb
+    ports:
+      - "8080:8080"
+    environment:
+      POSTGRES_USER: coin_user
+      POSTGRES_PASSWORD: coin_pass
+      POSTGRES_DB: weatherdb
